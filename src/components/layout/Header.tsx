@@ -1,27 +1,32 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { User, Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Accueil', href: '#' },
-  { label: 'À propos', href: '#mission' },
-  { label: 'Bureau', href: '#bureau' },
-  { label: 'Actualités', href: '#actualites' },
-  { label: 'Événements', href: '#evenements' },
-  { label: 'Galerie', href: '#galerie' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Accueil', href: '/' },
+  { label: 'À propos', href: '/about' },
+  { label: 'Bureau', href: '/bureau' },
+  { label: 'Actualités', href: '/actualites' },
+  { label: 'Événements', href: '/evenements' },
+  { label: 'Galerie', href: '/galerie' },
+  { label: 'Contact', href: '/contact' },
 ]
 
 export default function Header() {
-  const [active, setActive] = useState('Accueil')
   const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href)
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <Link href="/" className="flex items-center gap-3 flex-shrink-0">
           <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-12 h-12 flex-shrink-0" aria-hidden="true">
             <circle cx="24" cy="24" r="22" fill="#EEF2FF" stroke="#1B3A6B" strokeWidth="2"/>
             <circle cx="24" cy="24" r="13" stroke="#1B3A6B" strokeWidth="1.5"/>
@@ -37,35 +42,34 @@ export default function Header() {
               Association Nationale des Agents Retraités de la SONATEL
             </div>
           </div>
-        </div>
+        </Link>
 
         {/* Nav desktop */}
         <nav className="hidden lg:flex items-center gap-6">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
+            <Link
+              key={link.href}
               href={link.href}
-              onClick={() => setActive(link.label)}
               className={`text-sm font-medium transition-colors hover:text-[#F97316] ${
-                active === link.label
+                isActive(link.href)
                   ? 'text-[#1B3A6B] border-b-2 border-[#F97316] pb-0.5'
                   : 'text-gray-600'
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* CTA + burger */}
         <div className="flex items-center gap-3">
-          <a
-            href="#espace-membres"
+          <Link
+            href="/contact"
             className="hidden sm:flex items-center gap-2 bg-[#F97316] text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-orange-600 transition-colors"
           >
             <User size={16} />
             Espace membres
-          </a>
+          </Link>
           <button
             className="lg:hidden text-[#1B3A6B]"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -80,24 +84,25 @@ export default function Header() {
       {menuOpen && (
         <div className="lg:hidden bg-white border-t border-gray-100 px-4 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
-            <a
-              key={link.label}
+            <Link
+              key={link.href}
               href={link.href}
-              onClick={() => { setActive(link.label); setMenuOpen(false) }}
+              onClick={() => setMenuOpen(false)}
               className={`text-sm font-medium ${
-                active === link.label ? 'text-[#F97316]' : 'text-gray-700'
+                isActive(link.href) ? 'text-[#F97316]' : 'text-gray-700'
               }`}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#espace-membres"
+          <Link
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2 bg-[#F97316] text-white text-sm font-semibold px-4 py-2 rounded-full w-fit hover:bg-orange-600 transition-colors"
           >
             <User size={16} />
             Espace membres
-          </a>
+          </Link>
         </div>
       )}
     </header>
