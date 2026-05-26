@@ -5,12 +5,12 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 const slides = [
   {
-    image: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1400',
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1400',
     title: 'Ensemble, préservons nos liens, valorisons notre expérience, transmettons notre héritage.',
     subtitle: "L'ANARS, au service des retraités de la SONATEL.",
   },
   {
-    image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=1400',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1400',
     title: 'La solidarité au cœur de notre engagement pour les anciens de la SONATEL.',
     subtitle: "Unis pour défendre vos droits et valoriser votre parcours.",
   },

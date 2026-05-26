@@ -3,21 +3,21 @@ import Image from 'next/image'
 
 const articles = [
   {
-    image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400',
+    image: 'https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=400',
     title: 'Assemblée Générale Ordinaire 2024',
     description:
       "Les membres de l'ANARS se sont réunis pour faire le bilan de l'année et élire les nouveaux représentants.",
     date: '12 Mars 2024',
   },
   {
-    image: 'https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400',
+    image: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=400',
     title: 'Journée de la Retraite 2024',
     description:
       'Une journée festive dédiée à la célébration des anciens et à la convivialité entre membres.',
     date: '5 Avril 2024',
   },
   {
-    image: 'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400',
     title: 'Visite à la Direction Générale de SONATEL',
     description:
       "Une délégation de l'ANARS a rencontré la direction générale pour discuter des préoccupations des retraités.",

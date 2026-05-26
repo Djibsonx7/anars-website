@@ -7,9 +7,15 @@ export default function Footer() {
         {/* Column 1 – Logo & slogan */}
         <div>
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#1B3A6B] font-bold text-xl">
-              A
-            </div>
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-12 h-12 flex-shrink-0" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="white" stroke="white" strokeWidth="2"/>
+              <circle cx="24" cy="24" r="13" stroke="#1B3A6B" strokeWidth="1.5"/>
+              <line x1="11" y1="24" x2="37" y2="24" stroke="#1B3A6B" strokeWidth="1.5"/>
+              <ellipse cx="24" cy="24" rx="7" ry="13" stroke="#1B3A6B" strokeWidth="1.5"/>
+              <path d="M13.5 18.5 Q24 15.5 34.5 18.5" stroke="#1B3A6B" strokeWidth="1" strokeLinecap="round"/>
+              <path d="M13.5 29.5 Q24 32.5 34.5 29.5" stroke="#1B3A6B" strokeWidth="1" strokeLinecap="round"/>
+              <circle cx="24" cy="11" r="2.5" fill="#F97316"/>
+            </svg>
             <div>
               <div className="font-bold text-lg">ANARS</div>
               <div className="text-blue-200 text-[10px] leading-tight">
